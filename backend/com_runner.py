@@ -18,7 +18,10 @@ INTENT = r"\b(adobe|illustrator|photoshop|after ?effects|premiere)\b"
 
 def plugin_root() -> Path:
     try:
-        from backend.uefn_plugins.store import appdata_uefn_plugins_dir
+        try:
+            from backend.plugin_api import appdata_uefn_plugins_dir
+        except ImportError:  # app older than backend.plugin_api
+            from backend.uefn_plugins.store import appdata_uefn_plugins_dir
 
         installed = appdata_uefn_plugins_dir() / PLUGIN_ID
         if (installed / "assets" / "illustrator" / "common.jsx").is_file():

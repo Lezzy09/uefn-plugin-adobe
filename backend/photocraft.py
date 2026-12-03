@@ -41,7 +41,10 @@ def root() -> Path:
 
 def state_dir() -> Path:
     try:
-        from backend.uefn_plugins.panel_presence import plugin_local_dir
+        try:
+            from backend.plugin_api import plugin_local_dir
+        except ImportError:  # app older than backend.plugin_api
+            from backend.uefn_plugins.panel_presence import plugin_local_dir
 
         path = Path(plugin_local_dir(PLUGIN_ID, "photocraft"))
     except Exception:
